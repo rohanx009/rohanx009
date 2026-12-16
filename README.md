@@ -120,13 +120,13 @@ Responsive browser chess engine with legal move highlights, move history, captur
 <td width="50%" align="center" valign="top">
 
 ### Programming Languages
-<img src="https://skillicons.dev/icons?i=ts,js,py,html,css" alt="Languages" />
+<img src="https://skillicons.dev/icons?i=ts,js,py,c,cpp,java,html,css" alt="Languages" />
 
 </td>
 <td width="50%" align="center" valign="top">
 
-### Frameworks & Libraries
-<img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,nodejs" alt="Frameworks" />
+### Frameworks & AI / ML
+<img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,nodejs,pytorch,tensorflow" alt="Frameworks and AI/ML" />
 
 </td>
 </tr>
@@ -140,7 +140,7 @@ Responsive browser chess engine with legal move highlights, move history, captur
 <td width="50%" align="center" valign="top">
 
 ### Tools & Platforms
-<img src="https://skillicons.dev/icons?i=git,github,vercel,vscode,docker" alt="Tools" />
+<img src="https://skillicons.dev/icons?i=git,github,vercel,vscode,docker,figma" alt="Tools" />
 
 </td>
 </tr>

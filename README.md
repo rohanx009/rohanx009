@@ -5,7 +5,7 @@
 <br/><br/>
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&width=680&lines=Building+Full-Stack+Web+Apps+with+Next.js+%26+TypeScript;AI%2FML+Enthusiast+%7C+Hands-on+Startup+Experience;Engineering+Products+from+Bengaluru+%F0%9F%87%AE%F0%9F%87%B3" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&width=680&lines=Building+Full-Stack+Web+%26+AI%2FML+Systems;FastAPI+%7C+Next.js+%7C+TypeScript+%7C+PyTorch+%26+XGBoost;Engineering+Products+from+Bengaluru+%F0%9F%87%AE%F0%9F%87%B3" alt="Typing SVG" />
 </a>
 
 <br/>
@@ -24,12 +24,13 @@
 <tr>
 <td width="57%" valign="top">
 
-- 💻 **Full-Stack Builder** crafting modern web products with **Next.js**, **TypeScript**, **Prisma**, and **PostgreSQL**
-- 🤖 **AI / ML Enthusiast** exploring practical machine learning and intelligent applications
+- 💻 **Full-Stack Builder** crafting modern web products with **Next.js**, **React**, **TypeScript**, **FastAPI**, **Prisma**, and **PostgreSQL**
+- 🤖 **AI / ML Engineer** building quantitative forecasting pipelines & intelligent apps with **Python**, **scikit-learn**, **XGBoost**, **TensorFlow**, and **GARCH(1,1)**
+- 🎨 **Interactive Web** experimenting with **Three.js / WebGL**, data visualizations, and crisp UI engineering
 - 🚀 **Startup Mindset** with hands-on experience taking ideas from zero to deployed product
 - 🎓 **Engineering Student** based in **Bengaluru, India** — logical by heart, builder by craft
 - 🤝 **Open to Collaborate** on full-stack apps, AI/ML builds, and high-impact developer tools
-- 💬 **Ask Me About** TypeScript, Next.js, React, database design, or shipping fast
+- 💬 **Ask Me About** TypeScript, Next.js, FastAPI, ML evaluation pipelines, or shipping fast
 
 </td>
 <td width="43%" valign="top">
@@ -41,13 +42,14 @@ const rohan = {
   role: "Engineering Student",
   focus: [
     "Full-Stack Web",
-    "AI / ML",
+    "AI / ML Systems",
     "Startup Engineering",
   ],
   coreStack: [
     "TypeScript",
     "Next.js",
     "Python",
+    "FastAPI",
     "PostgreSQL",
   ],
   motto: "Logical by heart.",
@@ -63,6 +65,19 @@ const rohan = {
 ## ✨ Featured Projects
 
 <table width="100%">
+<tr>
+<td colspan="2" valign="top">
+
+### 📈 [MarketSignal — Stock Market Trend & Volatility Forecaster](https://github.com/rohanx009/stockmarket-forecaster)
+End-to-end quantitative market research platform combining **multi-model trend classification** (Logistic Regression, Random Forest, XGBoost, 20-step LSTM), **`GARCH(1,1)` & LSTM volatility forecasting**, a **20-day risk classifier**, and ensemble `INVEST / WAIT / AVOID` decisioning — evaluated with strict chronological, leak-free splits. Features live Yahoo Finance data, CSV uploads, async job tracking, TradingView candlesticks, RSS Market Wire, and an interactive **Three.js** volatility surface.
+
+**Stack:** `Python` · `FastAPI` · `React` · `TypeScript` · `Three.js` · `TensorFlow` · `XGBoost` · `scikit-learn` · `SQLite`
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-1f6feb?style=flat-square&logo=vercel&logoColor=white)](https://stockmarket-forecaster.vercel.app)
+[![Source Code](https://img.shields.io/badge/Source-161b22?style=flat-square&logo=github&logoColor=white)](https://github.com/rohanx009/stockmarket-forecaster)
+
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 
@@ -82,6 +97,7 @@ Full-stack skills competition & analytics platform built with authentication, in
 
 **Stack:** `Next.js` · `TypeScript` · `Supabase` · `Prisma` · `NextAuth` · `Recharts`
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-1f6feb?style=flat-square&logo=vercel&logoColor=white)](https://omniskillsolympiad.vercel.app)
 [![Source Code](https://img.shields.io/badge/Source-161b22?style=flat-square&logo=github&logoColor=white)](https://github.com/rohanx009/omniskillsolympiad)
 
 </td>
@@ -90,7 +106,7 @@ Full-stack skills competition & analytics platform built with authentication, in
 <td width="50%" valign="top">
 
 ### ⚡ [Cypher 4.0](https://github.com/rohanx009/cypher-4.0)
-Modern web platform built with the latest React & Next.js App Router architecture, Geist typography, and Tailwind CSS v4.
+Modern web platform built with the latest React & Next.js App Router architecture, Lucide icons, and Tailwind CSS v4.
 
 **Stack:** `Next.js 16` · `React 19` · `TypeScript` · `Tailwind CSS v4`
 
@@ -120,13 +136,13 @@ Responsive browser chess engine with legal move highlights, move history, captur
 <td width="50%" align="center" valign="top">
 
 ### Programming Languages
-<img src="https://skillicons.dev/icons?i=ts,js,py,c,cpp,java,html,css" alt="Languages" />
+<img src="https://skillicons.dev/icons?i=ts,js,py,c,cpp,java,html,css&perline=4" alt="Languages" />
 
 </td>
 <td width="50%" align="center" valign="top">
 
 ### Frameworks & AI / ML
-<img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,nodejs,pytorch,tensorflow" alt="Frameworks and AI/ML" />
+<img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,fastapi,nodejs,threejs,vite,pytorch,tensorflow,sklearn&perline=5" alt="Frameworks and AI/ML" />
 
 </td>
 </tr>
@@ -134,7 +150,7 @@ Responsive browser chess engine with legal move highlights, move history, captur
 <td width="50%" align="center" valign="top">
 
 ### Databases & Backend
-<img src="https://skillicons.dev/icons?i=postgres,mongodb,prisma,supabase" alt="Databases" />
+<img src="https://skillicons.dev/icons?i=postgres,mongodb,sqlite,prisma,supabase" alt="Databases" />
 
 </td>
 <td width="50%" align="center" valign="top">

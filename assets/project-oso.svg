@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 128" width="480" height="128" fill="none">
+  <defs>
+    <linearGradient id="osoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="osoGlow" cx="76%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#8957E5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="osoLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58A6FF"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <clipPath id="osoClip"><rect x="1" y="1" width="478" height="126" rx="10"/></clipPath>
+  </defs>
+  <style>
+    @keyframes barWave { 0%, 100% { transform: scaleY(0.92); opacity: 0.72; } 50% { transform: scaleY(1.06); opacity: 1; } }
+    @keyframes pulseDot { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    .bar-pop { animation: barWave 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .pulse { animation: pulseDot 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .anim, .pulse, .spin-slow, .spin-rev, .drift, .dash-flow, .scan, .breathe, .bar-pop, .sq-pulse {
+        animation: none !important;
+      }
+    }
+  </style>
+  <g clip-path="url(#osoClip)">
+    <rect width="480" height="128" fill="url(#osoBg)"/>
+    <rect width="480" height="128" fill="url(#osoGlow)"/>
+    <g>
+      <line x1="236" y1="36" x2="446" y2="36" stroke="#30363D" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+      <line x1="236" y1="71" x2="446" y2="71" stroke="#30363D" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+      <line x1="236" y1="106" x2="446" y2="106" stroke="#30363D" stroke-width="1"/>
+      <rect class="bar-pop" style="animation-delay:0.00s;transform-origin:253px 106px" x="246" y="86" width="14" height="20" rx="3" fill="#1F6FEB" fill-opacity="0.42"/>
+      <rect class="bar-pop" style="animation-delay:0.14s;transform-origin:275px 106px" x="268" y="72" width="14" height="34" rx="3" fill="#1F6FEB" fill-opacity="0.48"/>
+      <rect class="bar-pop" style="animation-delay:0.28s;transform-origin:297px 106px" x="290" y="78" width="14" height="28" rx="3" fill="#1F6FEB" fill-opacity="0.54"/>
+      <rect class="bar-pop" style="animation-delay:0.42s;transform-origin:319px 106px" x="312" y="54" width="14" height="52" rx="3" fill="#58A6FF" fill-opacity="0.60"/>
+      <rect class="bar-pop" style="animation-delay:0.56s;transform-origin:341px 106px" x="334" y="62" width="14" height="44" rx="3" fill="#58A6FF" fill-opacity="0.66"/>
+      <rect class="bar-pop" style="animation-delay:0.70s;transform-origin:363px 106px" x="356" y="40" width="14" height="66" rx="3" fill="#58A6FF" fill-opacity="0.72"/>
+      <rect class="bar-pop" style="animation-delay:0.84s;transform-origin:385px 106px" x="378" y="48" width="14" height="58" rx="3" fill="#38BDF8" fill-opacity="0.78"/>
+      <rect class="bar-pop" style="animation-delay:0.98s;transform-origin:407px 106px" x="400" y="28" width="14" height="78" rx="3" fill="#38BDF8" fill-opacity="0.84"/>
+      <rect class="bar-pop" style="animation-delay:1.12s;transform-origin:429px 106px" x="422" y="36" width="14" height="70" rx="3" fill="#38BDF8" fill-opacity="0.90"/>
+      <path d="M253 82 L297 68 L341 56 L385 38 L429 24" stroke="url(#osoLine)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <circle class="pulse" cx="429" cy="24" r="4" fill="#A78BFA"/>
+    </g>
+    <g transform="translate(24, 34)">
+      <text x="0" y="0" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8">COMPETITION &amp; ANALYTICS</text>
+      <text x="0" y="28" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Silicon Skillathon</text>
+      <text x="0" y="48" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">Auth · Supabase · Recharts</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="478" height="126" rx="10" stroke="#30363D" stroke-width="1.2"/>
+</svg>

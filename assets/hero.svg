@@ -1,126 +1,163 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" fill="none">
   <defs>
-    <!-- Canvas & Glow Gradients -->
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="52%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#0D1117"/>
     </linearGradient>
-
-    <radialGradient id="glowBlue" cx="18%" cy="28%" r="48%">
-      <stop offset="0%" stop-color="#1F6FEB" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#1F6FEB" stop-opacity="0.08"/>
+    <radialGradient id="glowBlue" cx="18%" cy="30%" r="48%">
+      <stop offset="0%" stop-color="#1F6FEB" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#1F6FEB" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
     </radialGradient>
-
-    <radialGradient id="glowPurple" cx="84%" cy="55%" r="44%">
-      <stop offset="0%" stop-color="#8957E5" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.10"/>
+    <radialGradient id="glowRight" cx="82%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#8957E5" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
     </radialGradient>
-
     <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="52%" stop-color="#93C5FD"/>
+      <stop offset="54%" stop-color="#93C5FD"/>
       <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
-
     <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#1F6FEB" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#58A6FF" stop-opacity="0.9"/>
-      <stop offset="70%" stop-color="#A78BFA" stop-opacity="0.9"/>
+      <stop offset="28%" stop-color="#58A6FF" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#A78BFA" stop-opacity="0.90"/>
       <stop offset="100%" stop-color="#8957E5" stop-opacity="0"/>
     </linearGradient>
-
     <linearGradient id="nodeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="100%" stop-color="#8957E5"/>
     </linearGradient>
-
-    <!-- Dot Matrix Blueprint Pattern -->
     <pattern id="dotGrid" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.15" fill="#30363D" fill-opacity="0.65"/>
+      <circle cx="2" cy="2" r="1.1" fill="#30363D" fill-opacity="0.60"/>
     </pattern>
-
     <clipPath id="cardClip">
       <rect x="1" y="1" width="1198" height="298" rx="16"/>
     </clipPath>
   </defs>
 
+  <style>
+    @keyframes pulseNode {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes dashMove {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -140; }
+    }
+    @keyframes dashMoveRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 120; }
+    }
+    @keyframes breatheBar {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .pulse { animation: pulseNode 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .dash-flow { animation: dashMove 18s linear infinite; }
+    .dash-flow-rev { animation: dashMoveRev 24s linear infinite; }
+    .breathe { animation: breatheBar 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .drift { animation: floatSlow 6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .spin-slow { transform-origin: 975px 150px; animation: spinOrbit 48s linear infinite; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .anim, .pulse, .spin-slow, .spin-rev, .drift, .dash-flow, .scan, .breathe, .bar-pop, .sq-pulse {
+        animation: none !important;
+      }
+    }
+  </style>
+
   <g clip-path="url(#cardClip)">
-    <!-- Base Canvas -->
     <rect width="1200" height="300" fill="url(#bgGrad)"/>
     <rect width="1200" height="300" fill="url(#dotGrid)"/>
     <rect width="1200" height="300" fill="url(#glowBlue)"/>
-    <rect width="1200" height="300" fill="url(#glowPurple)"/>
+    <rect width="1200" height="300" fill="url(#glowRight)"/>
 
-    <!-- Subtle Geometric Orbit Rings (Right Side) -->
-    <g opacity="0.24" stroke="#58A6FF" stroke-width="1">
-      <circle cx="980" cy="150" r="118" stroke-dasharray="6 8">
-        <animateTransform attributeName="transform" type="rotate" from="0 980 150" to="360 980 150" dur="42s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="980" cy="150" r="82" stroke="#A78BFA" stroke-dasharray="4 6">
-        <animateTransform attributeName="transform" type="rotate" from="360 980 150" to="0 980 150" dur="30s" repeatCount="indefinite"/>
-      </circle>
-    </g>
+    <!-- Subtle rotating outer dashed reticle -->
+    <circle class="spin-slow" cx="975" cy="150" r="126" stroke="#30363D" stroke-width="1" stroke-dasharray="3 10" opacity="0.8"/>
 
-    <!-- AI/Neural Constellation Graphic (Right Side) -->
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="M895 112 L960 78 L1048 102 L1076 172 L1006 218 L912 194 Z" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
-      <path d="M895 112 L980 150 L1048 102 M960 78 L980 150 L1076 172 M912 194 L980 150 L1006 218" stroke="#58A6FF" stroke-opacity="0.45" stroke-width="1.2"/>
-
-      <!-- Constellation Nodes -->
-      <circle cx="895" cy="112" r="4.5" fill="#58A6FF">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="3.2s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="960" cy="78" r="4" fill="#A78BFA">
-        <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.8s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="1048" cy="102" r="5" fill="#38BDF8">
-        <animate attributeName="opacity" values="0.45;1;0.45" dur="3.6s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="1076" cy="172" r="4" fill="#58A6FF">
-        <animate attributeName="opacity" values="0.85;0.35;0.85" dur="3.0s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="1006" cy="218" r="4.5" fill="#A78BFA">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="912" cy="194" r="4" fill="#38BDF8">
-        <animate attributeName="opacity" values="0.95;0.45;0.95" dur="3.4s" repeatCount="indefinite"/>
-      </circle>
-
-      <!-- Core Node -->
-      <circle cx="980" cy="150" r="24" fill="#0D1117" fill-opacity="0.88" stroke="url(#nodeGlow)" stroke-width="2"/>
-      <text x="980" y="156" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700">&lt;/&gt;</text>
+    <!-- Projected 3D Geodesic Polyhedron & Orbital Rings -->
+    <g class="drift">
+      <polyline class="dash-flow" points="1074.5,129.8 1078.2,123.6 1081.2,117.3 1083.3,111.0 1084.5,104.8 1084.7,98.7 1083.8,92.8 1081.7,87.2 1078.3,81.9 1073.7,77.2 1067.7,73.0 1060.3,69.4 1051.6,66.7 1041.6,64.8 1030.4,63.9 1018.1,64.0 1004.9,65.3 990.9,67.6 976.5,71.0 961.8,75.5 947.3,81.0 933.0,87.4 919.4,94.5 906.7,102.3 895.1,110.5 884.8,119.0 875.8,127.6 868.4,136.2 862.5,144.7 858.1,152.8 855.2,160.6 853.8,167.8 853.8,174.6 855.0,180.7 857.4,186.2 860.8,191.1 865.1,195.4 870.3,199.0 876.2,202.0 882.7,204.3 889.8,206.2 897.2,207.4 905.1,208.1 913.2,208.3 921.6,208.1 930.2,207.3 938.9,206.1 947.6,204.6 956.5,202.6 965.3,200.2 974.1,197.5 982.9,194.4 991.5,191.0 1000.0,187.3 1008.4,183.3 1016.5,179.0 1024.5,174.5 1032.1,169.6 1039.5,164.5 1046.5,159.2 1053.1,153.7 1059.2,148.0 1064.9,142.1 1070.0,136.0 1074.5,129.8" stroke="#58A6FF" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="6 8" fill="none"/>
+      <polyline class="dash-flow-rev" points="1093.2,180.2 1092.0,165.3 1089.4,149.9 1085.2,134.1 1079.6,118.4 1072.6,102.9 1064.3,88.0 1055.0,73.9 1044.7,61.0 1033.8,49.5 1022.3,39.4 1010.6,30.9 998.9,24.2 987.3,19.2 976.0,15.8 965.2,14.1 955.0,14.0 945.5,15.4 936.8,18.1 928.8,22.0 921.8,26.9 915.5,32.9 910.2,39.6 905.6,47.1 902.0,55.1 899.1,63.7 896.9,72.6 895.6,81.9 894.9,91.4 894.9,101.1 895.6,110.8 896.9,120.7 898.8,130.5 901.2,140.4 904.2,150.1 907.7,159.7 911.7,169.2 916.1,178.4 921.0,187.5 926.4,196.2 932.1,204.7 938.3,212.9 944.8,220.6 951.7,228.0 958.9,234.8 966.4,241.2 974.3,247.0 982.3,252.1 990.7,256.6 999.2,260.3 1007.8,263.1 1016.5,265.1 1025.2,266.1 1033.9,266.0 1042.4,264.7 1050.6,262.2 1058.5,258.5 1066.0,253.4 1072.8,246.9 1078.8,239.1 1084.0,229.8 1088.2,219.2 1091.2,207.3 1092.9,194.2 1093.2,180.2" stroke="#A78BFA" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 9" fill="none"/>
+      <line x1="1014.0" y1="152.8" x2="938.1" y2="140.8" stroke="#6E7681" stroke-opacity="0.20" stroke-width="0.87"/>
+      <line x1="965.5" y1="212.4" x2="938.1" y2="140.8" stroke="#6E7681" stroke-opacity="0.23" stroke-width="0.93"/>
+      <line x1="965.5" y1="212.4" x2="1014.0" y2="152.8" stroke="#6E7681" stroke-opacity="0.24" stroke-width="0.93"/>
+      <line x1="986.0" y1="82.3" x2="938.1" y2="140.8" stroke="#6E7681" stroke-opacity="0.25" stroke-width="0.95"/>
+      <line x1="1014.0" y1="152.8" x2="986.0" y2="82.3" stroke="#6E7681" stroke-opacity="0.25" stroke-width="0.95"/>
+      <line x1="938.1" y1="140.8" x2="896.3" y2="182.9" stroke="#6E7681" stroke-opacity="0.30" stroke-width="1.05"/>
+      <line x1="1039.9" y1="205.8" x2="1014.0" y2="152.8" stroke="#6E7681" stroke-opacity="0.31" stroke-width="1.06"/>
+      <line x1="909.5" y1="93.7" x2="938.1" y2="140.8" stroke="#6E7681" stroke-opacity="0.31" stroke-width="1.06"/>
+      <line x1="1014.0" y1="152.8" x2="1054.9" y2="116.6" stroke="#6E7681" stroke-opacity="0.31" stroke-width="1.07"/>
+      <line x1="965.5" y1="212.4" x2="896.3" y2="182.9" stroke="#6E7681" stroke-opacity="0.34" stroke-width="1.11"/>
+      <line x1="965.5" y1="212.4" x2="1039.9" y2="205.8" stroke="#58A6FF" stroke-opacity="0.34" stroke-width="1.12"/>
+      <line x1="909.5" y1="93.7" x2="986.0" y2="82.3" stroke="#58A6FF" stroke-opacity="0.36" stroke-width="1.15"/>
+      <line x1="986.0" y1="82.3" x2="1054.9" y2="116.6" stroke="#58A6FF" stroke-opacity="0.36" stroke-width="1.15"/>
+      <line x1="965.5" y1="212.4" x2="961.5" y2="232.8" stroke="#58A6FF" stroke-opacity="0.41" stroke-width="1.23"/>
+      <line x1="909.5" y1="93.7" x2="896.3" y2="182.9" stroke="#58A6FF" stroke-opacity="0.42" stroke-width="1.25"/>
+      <line x1="1039.9" y1="205.8" x2="1054.9" y2="116.6" stroke="#58A6FF" stroke-opacity="0.42" stroke-width="1.25"/>
+      <line x1="987.1" y1="70.8" x2="986.0" y2="82.3" stroke="#58A6FF" stroke-opacity="0.43" stroke-width="1.27"/>
+      <line x1="961.5" y1="232.8" x2="896.3" y2="182.9" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1.35"/>
+      <line x1="1039.9" y1="205.8" x2="961.5" y2="232.8" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1.35"/>
+      <line x1="909.5" y1="93.7" x2="987.1" y2="70.8" stroke="#38BDF8" stroke-opacity="0.50" stroke-width="1.38"/>
+      <line x1="987.1" y1="70.8" x2="1054.9" y2="116.6" stroke="#38BDF8" stroke-opacity="0.50" stroke-width="1.39"/>
+      <line x1="919.3" y1="146.0" x2="896.3" y2="182.9" stroke="#38BDF8" stroke-opacity="0.53" stroke-width="1.43"/>
+      <line x1="1039.9" y1="205.8" x2="1027.8" y2="163.2" stroke="#38BDF8" stroke-opacity="0.53" stroke-width="1.44"/>
+      <line x1="909.5" y1="93.7" x2="919.3" y2="146.0" stroke="#38BDF8" stroke-opacity="0.53" stroke-width="1.44"/>
+      <line x1="1054.9" y1="116.6" x2="1027.8" y2="163.2" stroke="#38BDF8" stroke-opacity="0.54" stroke-width="1.45"/>
+      <line x1="961.5" y1="232.8" x2="919.3" y2="146.0" stroke="#38BDF8" stroke-opacity="0.59" stroke-width="1.55"/>
+      <line x1="961.5" y1="232.8" x2="1027.8" y2="163.2" stroke="#38BDF8" stroke-opacity="0.59" stroke-width="1.55"/>
+      <line x1="987.1" y1="70.8" x2="919.3" y2="146.0" stroke="#38BDF8" stroke-opacity="0.60" stroke-width="1.57"/>
+      <line x1="987.1" y1="70.8" x2="1027.8" y2="163.2" stroke="#38BDF8" stroke-opacity="0.61" stroke-width="1.57"/>
+      <line x1="919.3" y1="146.0" x2="1027.8" y2="163.2" stroke="#38BDF8" stroke-opacity="0.64" stroke-width="1.63"/>
+      <circle class="pulse" style="animation-delay:0.00s" cx="938.1" cy="140.8" r="2.6" fill="#38BDF8" fill-opacity="0.49"/>
+      <circle class="pulse" style="animation-delay:0.22s" cx="1014.0" cy="152.8" r="2.6" fill="#A78BFA" fill-opacity="0.49"/>
+      <circle class="pulse" style="animation-delay:0.44s" cx="965.5" cy="212.4" r="3.0" fill="#58A6FF" fill-opacity="0.57"/>
+      <circle class="pulse" style="animation-delay:0.66s" cx="986.0" cy="82.3" r="3.1" fill="#38BDF8" fill-opacity="0.59"/>
+      <circle class="pulse" style="animation-delay:0.88s" cx="896.3" cy="182.9" r="3.7" fill="#A78BFA" fill-opacity="0.72"/>
+      <circle class="pulse" style="animation-delay:1.10s" cx="1039.9" cy="205.8" r="3.7" fill="#58A6FF" fill-opacity="0.72"/>
+      <circle class="pulse" style="animation-delay:1.32s" cx="909.5" cy="93.7" r="3.7" fill="#38BDF8" fill-opacity="0.73"/>
+      <circle class="pulse" style="animation-delay:1.54s" cx="1054.9" cy="116.6" r="3.7" fill="#A78BFA" fill-opacity="0.73"/>
+      <circle class="pulse" style="animation-delay:1.76s" cx="961.5" cy="232.8" r="4.3" fill="#58A6FF" fill-opacity="0.86"/>
+      <circle class="pulse" style="animation-delay:1.98s" cx="987.1" cy="70.8" r="4.4" fill="#38BDF8" fill-opacity="0.88"/>
+      <circle class="pulse" style="animation-delay:2.20s" cx="919.3" cy="146.0" r="4.8" fill="#A78BFA" fill-opacity="0.96"/>
+      <circle class="pulse" style="animation-delay:2.42s" cx="1027.8" cy="163.2" r="4.8" fill="#58A6FF" fill-opacity="0.96"/>
+      <circle cx="975" cy="150" r="23" fill="#0D1117" fill-opacity="0.9" stroke="url(#nodeGlow)" stroke-width="1.8"/>
+      <text x="975" y="155.5" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700">&lt;/&gt;</text>
     </g>
 
     <!-- Terminal Pill Header -->
-    <g transform="translate(64, 46)">
-      <rect x="0" y="0" width="290" height="32" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-      <circle cx="18" cy="16" r="4.5" fill="#FF5F56"/>
-      <circle cx="34" cy="16" r="4.5" fill="#FFBD2E"/>
-      <circle cx="50" cy="16" r="4.5" fill="#27C93F"/>
-      <text x="68" y="20.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">~/rohanx009 • bengaluru.in</text>
+    <g transform="translate(64, 44)">
+      <rect x="0" y="0" width="292" height="30" rx="15" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <circle cx="17" cy="15" r="4" fill="#FF5F56"/>
+      <circle cx="32" cy="15" r="4" fill="#FFBD2E"/>
+      <circle cx="47" cy="15" r="4" fill="#27C93F"/>
+      <text x="64" y="19.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">~/rohanx009 • bengaluru.in</text>
     </g>
 
     <!-- Main Hero Typography -->
-    <text x="64" y="148" fill="url(#nameGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2">Rohan M L</text>
-
-    <!-- Subtitle -->
-    <text x="66" y="186" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" letter-spacing="0.2">Engineering Student  •  AI/ML Enthusiast  •  Startup Builder</text>
+    <text x="64" y="146" fill="url(#nameGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.4">Rohan M L</text>
+    <text x="66" y="185" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="500" letter-spacing="0.15">Engineering Student  •  AI/ML Builder  •  Startup Mindset</text>
 
     <!-- Accent Divider -->
-    <rect x="64" y="210" width="440" height="2" rx="1" fill="url(#accentLine)"/>
+    <rect x="64" y="210" width="460" height="2" rx="1" fill="url(#accentLine)"/>
 
     <!-- Philosophy Tagline -->
-    <text x="66" y="246" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5">Logical by heart — shipping full-stack web apps &amp; intelligent systems.</text>
+    <text x="66" y="246" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14">Logical by heart — shipping full-stack web apps &amp; intelligent systems.</text>
 
-    <!-- Bottom Animated Highlight Bar -->
-    <rect x="0" y="296" width="1200" height="4" fill="url(#accentLine)">
-      <animate attributeName="opacity" values="0.65;1;0.65" dur="4s" repeatCount="indefinite"/>
-    </rect>
+    <!-- Bottom Accent Bar -->
+    <rect class="breathe" x="0" y="297" width="1200" height="3" fill="url(#accentLine)"/>
   </g>
 
-  <!-- Crisp Outer Border -->
-  <rect x="1" y="1" width="1198" height="298" rx="16" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="298" rx="16" stroke="#30363D" stroke-width="1.4"/>
 </svg>

@@ -2,41 +2,50 @@
   <defs>
     <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="50%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#0D1117"/>
     </linearGradient>
     <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1F6FEB" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#58A6FF" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#8957E5" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="#1F6FEB" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#58A6FF" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#8957E5" stop-opacity="0.34"/>
     </linearGradient>
     <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8957E5" stop-opacity="0.22"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#1F6FEB" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#8957E5" stop-opacity="0.20"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1F6FEB" stop-opacity="0.20"/>
     </linearGradient>
+    <pattern id="footDots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.0" fill="#30363D" fill-opacity="0.45"/>
+    </pattern>
     <clipPath id="footerClip">
       <rect x="1" y="1" width="1198" height="118" rx="14"/>
     </clipPath>
   </defs>
-
+  <style>
+    
+    @media (prefers-reduced-motion: reduce) {
+      .anim, .pulse, .spin-slow, .spin-rev, .drift, .dash-flow, .scan, .breathe, .bar-pop, .sq-pulse {
+        animation: none !important;
+      }
+    }
+  </style>
   <g clip-path="url(#footerClip)">
     <rect width="1200" height="120" fill="url(#footerBg)"/>
-    <path d="M0 78 Q 300 42 600 74 T 1200 68 L 1200 120 L 0 120 Z" fill="url(#waveGrad2)">
-      <animate attributeName="d" dur="8s" repeatCount="indefinite"
-        values="M0 78 Q 300 42 600 74 T 1200 68 L 1200 120 L 0 120 Z;
+    <rect width="1200" height="120" fill="url(#footDots)"/>
+    <path d="M0 78 Q 300 44 600 74 T 1200 68 L 1200 120 L 0 120 Z" fill="url(#waveGrad2)">
+      <animate attributeName="d" dur="8.5s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+        values="M0 78 Q 300 44 600 74 T 1200 68 L 1200 120 L 0 120 Z;
                 M0 68 Q 300 94 600 62 T 1200 78 L 1200 120 L 0 120 Z;
-                M0 78 Q 300 42 600 74 T 1200 68 L 1200 120 L 0 120 Z"/>
+                M0 78 Q 300 44 600 74 T 1200 68 L 1200 120 L 0 120 Z"/>
     </path>
     <path d="M0 88 Q 300 108 600 84 T 1200 90 L 1200 120 L 0 120 Z" fill="url(#waveGrad1)">
-      <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      <animate attributeName="d" dur="6.2s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
         values="M0 88 Q 300 108 600 84 T 1200 90 L 1200 120 L 0 120 Z;
                 M0 94 Q 300 64 600 92 T 1200 80 L 1200 120 L 0 120 Z;
                 M0 88 Q 300 108 600 84 T 1200 90 L 1200 120 L 0 120 Z"/>
     </path>
-
-    <text x="600" y="54" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600">Thanks for stopping by — let's build something meaningful.</text>
+    <text x="600" y="52" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600">Thanks for stopping by — let's build something meaningful.</text>
   </g>
-
   <rect x="1" y="1" width="1198" height="118" rx="14" stroke="#30363D" stroke-width="1.2"/>
 </svg>
